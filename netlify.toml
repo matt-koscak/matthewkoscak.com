@@ -8,4 +8,5 @@
 
 [build.environment]
   # Pin the Node.js version Netlify uses to build the site.
-  NODE_VERSION = "20"
+  # Astro requires Node 22.12 or newer.
+  NODE_VERSION = "22"
