@@ -1,0 +1,45 @@
+---
+// A single blog post page, e.g. /blog/why-evals-fail
+//
+// getStaticPaths tells Astro which post pages to build. We build one page per
+// published post (drafts are excluded by getPublishedPosts), so the URL is
+// taken straight from the Markdown filename.
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EmailSignup from "../../components/EmailSignup.astro";
+import { getPublishedPosts, formatDate } from "../../utils/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="post-meta">
+      <time datetime={post.data.date.toISOString()}>
+        {formatDate(post.data.date)}
+      </time>
+    </p>
+
+    <!-- The post content, rendered from Markdown. -->
+    <Content />
+  </article>
+
+  <footer class="post-footer">
+    <EmailSignup />
+    <p class="back-home"><a href="/">&larr; Back to the homepage</a></p>
+  </footer>
+</BaseLayout>

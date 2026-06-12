@@ -1,0 +1,32 @@
+---
+// Renders a list of posts grouped by year (newest year first). Each entry is
+// just the date and the title as a link — no excerpts, thumbnails, or buttons.
+import { formatDate, groupByYear, type Post } from "../utils/posts";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+const groups = groupByYear(posts);
+---
+
+{
+  groups.map(({ year, posts }) => (
+    <section>
+      <h2 class="year-heading">{year}</h2>
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <time class="post-date" datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date)}
+            </time>
+            <a href={`/blog/${post.id}`}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
+
+{posts.length === 0 && <p>No posts yet.</p>}

@@ -1,0 +1,351 @@
+/* =========================================================================
+   Global stylesheet for matthewkoscak.com
+
+   This is the ONLY stylesheet for the whole site. It is intentionally small
+   and heavily commented so it stays easy to change. There is no CSS framework.
+
+   Sections:
+     1. Color + size variables (light mode)
+     2. Dark mode overrides (automatic, based on system setting)
+     3. Base typography (the serif body, headings, spacing)
+     4. Layout (the centered single column)
+     5. Links
+     6. Site-specific bits (nav, post list, footer, email form)
+     7. Code blocks (syntax highlighting colors for dark mode)
+   ========================================================================= */
+
+/* ---- 1. Variables: the clean, cool light theme ------------------------- */
+:root {
+  --background: #fcfcfd; /* subtle cool off-white page background */
+  --text: #18181b; /* near-black, slightly cool, body text */
+  --text-muted: #6e6e76; /* dates, secondary text */
+  --link: #1a4fa0; /* deep blue, used for links only */
+  --link-visited: #5c6f93; /* a muted blue for already-read links */
+  --rule: #e6e6ea; /* faint lines (e.g. under the header) */
+
+  --measure: 42rem; /* the max width of the text column */
+  /* Plain system sans-serif: no webfont downloads, looks native on every OS. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+}
+
+/* ---- 2. Dark mode: applied automatically when the reader's device is set
+         to dark. Nothing for the reader to toggle, no JavaScript. ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #18191b; /* neutral dark gray background */
+    --text: #e7e8ea; /* cool off-white text */
+    --text-muted: #9a9aa2;
+    --link: #6ea8ff; /* lighter blue for contrast on dark */
+    --link-visited: #9fb3d4;
+    --rule: #2a2b2f;
+  }
+}
+
+/* ---- 3. Base typography ------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Slightly larger base so 1rem-based sizes read comfortably. */
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings: same sans, just bolder and modestly larger. No giant hero text. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 1.8rem 0 0.6rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+h2 {
+  font-size: 1.3rem;
+}
+h3 {
+  font-size: 1.12rem;
+}
+
+p,
+ul,
+ol,
+blockquote {
+  margin: 0 0 1.1rem;
+}
+
+blockquote {
+  margin-left: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--text-muted);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---- 4. Layout: one centered column with generous mobile padding ------- */
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+/* ---- 5. Links: the only place we use the accent color ------------------ */
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* ---- 6. Site-specific pieces ------------------------------------------- */
+
+/* The site header: name + small nav, with a faint rule beneath. */
+.site-header {
+  margin-bottom: 2.5rem;
+}
+
+.site-header .site-name {
+  margin: 0 0 0.4rem;
+  font-size: 1.5rem;
+}
+
+.site-header .site-name a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+
+/* The reverse-chronological post list, grouped by year. */
+.year-heading {
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 2rem 0 0.6rem;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.post-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  margin: 0.35rem 0;
+}
+
+.post-list .post-date {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  min-width: 6.5rem;
+}
+
+/* The intro block on the homepage: a small headshot beside the text. */
+.intro {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  margin: 0 0 1.25rem;
+}
+
+.intro-photo {
+  flex: 0 0 auto;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.intro p {
+  margin: 0;
+}
+
+/* On narrow screens, stack the photo above the text. */
+@media (max-width: 30rem) {
+  .intro {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* A larger centered headshot for the top of the About page. */
+.about-photo {
+  display: block;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0.5rem 0 1.5rem;
+}
+
+/* The little "all / work / personal" filter row above the list. */
+.filters {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.filters a {
+  margin-right: 0.75rem;
+}
+
+.filters .is-active {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* The date line shown at the top of a single post. */
+.post-meta {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 2rem;
+}
+
+/* The email signup area at the bottom of each post. */
+.post-footer {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.email-signup label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.email-signup form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.email-signup input[type="email"] {
+  flex: 1 1 14rem;
+  padding: 0.5rem 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.email-signup button {
+  padding: 0.5rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--background);
+  background: var(--link);
+  border: 1px solid var(--link);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.email-signup button:hover {
+  opacity: 0.9;
+}
+
+.back-home {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+/* ---- 7. Code blocks ----------------------------------------------------- */
+
+/* Inline code (single words inside a sentence). */
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  background: var(--rule);
+  border-radius: 4px;
+}
+
+/* Fenced code blocks. Shiki sets the background/colors via inline styles. */
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 1rem 1.1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+}
+
+pre code {
+  font-family: inherit;
+}
+
+/* In dark mode, swap Shiki to the dark theme colors it generated.
+   Astro stores the dark variants as CSS custom properties; this block makes
+   the browser use them when the reader's system is in dark mode. */
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+/* Accessibility: a visible focus ring for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}

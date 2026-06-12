@@ -1,0 +1,25 @@
+---
+// A plain, inline email signup form that posts to Buttondown. This is never a
+// popup or modal — it sits quietly at the bottom of each post.
+//
+// Replace BUTTONDOWN_USERNAME (in src/consts.ts) with your real Buttondown
+// username to make it live. Until then the form will point at the placeholder.
+import { BUTTONDOWN_USERNAME } from "../consts";
+
+const action = `https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`;
+---
+
+<div class="email-signup">
+  <form action={action} method="post" class="embeddable-buttondown-form">
+    <label for="bd-email">Get new posts by email</label>
+    <input
+      type="email"
+      name="email"
+      id="bd-email"
+      placeholder="you@example.com"
+      required
+    />
+    <input type="hidden" value="1" name="embed" />
+    <button type="submit">Subscribe</button>
+  </form>
+</div>

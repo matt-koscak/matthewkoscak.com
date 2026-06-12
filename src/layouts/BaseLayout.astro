@@ -1,0 +1,29 @@
+---
+// The shared page shell: <html> wrapper, <head>, the site header, and a
+// centered single-column container that holds whatever each page passes in.
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: "website" | "article";
+}
+
+const { title, description, ogType } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} ogType={ogType} />
+  </head>
+  <body>
+    <div class="wrap">
+      <Header />
+      <main>
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

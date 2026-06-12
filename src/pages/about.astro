@@ -1,0 +1,45 @@
+---
+// The About page (/about). Placeholder sections for you to fill in — just edit
+// the text below. The structure is intentionally simple.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_TITLE } from "../consts";
+---
+
+<BaseLayout title="About" description={`About ${SITE_TITLE}.`}>
+  <h1>About</h1>
+
+  <img
+    class="about-photo"
+    src="/images/matthew-koscak.png"
+    alt="Matthew Koscak"
+    width="140"
+    height="140"
+  />
+
+  <h2>Who I am</h2>
+  <p>
+    A short paragraph about who you are. Replace this with a couple of sentences
+    introducing yourself.
+  </p>
+
+  <h2>What I do at work</h2>
+  <p>
+    I'm a Solutions Architect at Cohere, where I help enterprise customers
+    design and ship AI systems. Replace this with more detail about your role,
+    the kinds of problems you work on, and what you care about.
+  </p>
+
+  <h2>What I'm into outside work</h2>
+  <p>
+    A few sentences about your interests outside of work. Replace this with
+    whatever you'd like readers to know.
+  </p>
+
+  <h2>A note on how this site is written</h2>
+  <p>
+    Everything on this site is written entirely by me. No AI is used to draft or
+    edit the writing.
+  </p>
+
+  <p class="back-home"><a href="/">&larr; Back to the homepage</a></p>
+</BaseLayout>

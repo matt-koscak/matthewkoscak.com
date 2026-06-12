@@ -1,0 +1,22 @@
+# Build output
+dist/
+.output/
+
+# Astro cache + generated types
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Environment + OS files
+.env
+.env.production
+.DS_Store
+
+# Editor
+.vscode/*
+!.vscode/extensions.json

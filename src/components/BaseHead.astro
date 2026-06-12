@@ -1,0 +1,50 @@
+---
+// BaseHead: everything that goes inside <head>.
+// Builds the page title, description, social (Open Graph) tags, the RSS link,
+// and pulls in the single global stylesheet. Reused by every page.
+import "../styles/global.css";
+import { SITE_TITLE } from "../consts";
+
+interface Props {
+  title: string;
+  description: string;
+  // "website" for normal pages, "article" for blog posts.
+  ogType?: "website" | "article";
+}
+
+const { title, description, ogType = "website" } = Astro.props;
+
+// The full <title> shown in the browser tab. The homepage just shows the site
+// name; other pages show "Page Title — Matthew Koscak".
+const fullTitle = title === SITE_TITLE ? title : `${title} — ${SITE_TITLE}`;
+
+// Absolute URL of the current page, for canonical + Open Graph tags.
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Open Graph / social link previews -->
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:site_name" content={SITE_TITLE} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+
+<!-- RSS feed discovery -->
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={SITE_TITLE}
+  href={new URL("rss.xml", Astro.site)}
+/>

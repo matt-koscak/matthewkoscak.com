@@ -1,0 +1,51 @@
+---
+// Tag filter pages, e.g. /tag/work and /tag/personal.
+//
+// These are real static pages (no JavaScript filtering). getStaticPaths builds
+// one page for every tag that appears on a published post, so if you invent a
+// new tag in a post it automatically gets its own page too.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostList from "../../components/PostList.astro";
+import { getPublishedPosts } from "../../utils/posts";
+import { SITE_TITLE } from "../../consts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  // Always build the two main filter pages so the homepage links to /tag/work
+  // and /tag/personal never break, even if a tag currently has no posts. Any
+  // other tags used in posts get their own pages automatically.
+  const tags = new Set<string>(["work", "personal"]);
+  for (const post of posts) {
+    for (const tag of post.data.tags) tags.add(tag);
+  }
+  return [...tags].map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts.filter((post) => post.data.tags.includes(tag)),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`Posts tagged “${tag}”`}
+  description={`${SITE_TITLE} — posts tagged ${tag}.`}
+>
+  <!-- The filter row, with the current tag highlighted. -->
+  <nav class="filters" aria-label="Filter posts by tag">
+    <a href="/">all</a>
+    <a
+      href="/tag/work"
+      class={tag === "work" ? "is-active" : undefined}>work</a
+    >
+    <a
+      href="/tag/personal"
+      class={tag === "personal" ? "is-active" : undefined}>personal</a
+    >
+  </nav>
+
+  <PostList posts={posts} />
+</BaseLayout>
