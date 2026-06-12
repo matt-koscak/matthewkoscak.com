@@ -2,7 +2,6 @@
 title: "Your post title here"
 date: 2026-01-01
 description: "One sentence describing the post. Used for search and link previews."
-tags: ["work"]
 draft: true
 ---
 
@@ -14,6 +13,5 @@ then fill in the frontmatter above and replace this text.
 A few reminders:
 
 - `date` must be written as YYYY-MM-DD, for example 2026-06-11.
-- `tags` can be `["work"]`, `["personal"]`, or both: `["work", "personal"]`.
 - Leave `draft: true` while you're still writing. Change it to `draft: false`
   when you're ready for the post to go live.

@@ -230,23 +230,6 @@ a:hover {
   margin: 0.5rem 0 1.5rem;
 }
 
-/* The little "all / work / personal" filter row above the list. */
-.filters {
-  margin: 0.5rem 0 1.5rem;
-  font-size: 0.95rem;
-  color: var(--text-muted);
-}
-
-.filters a {
-  margin-right: 0.75rem;
-}
-
-.filters .is-active {
-  color: var(--text);
-  font-weight: 700;
-  text-decoration: none;
-}
-
 /* The date line shown at the top of a single post. */
 .post-meta {
   color: var(--text-muted);

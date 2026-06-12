@@ -16,8 +16,8 @@ everything in plain English, step by step.
 - The **name of the file** becomes the web address. For example,
   `why-evals-fail.md` becomes `matthewkoscak.com/blog/why-evals-fail`.
 - Each post starts with a small settings block (called "frontmatter") between
-  two lines of `---`. That's where the title, date, description, tags, and
-  draft on/off switch live.
+  two lines of `---`. That's where the title, date, description, and draft
+  on/off switch live.
 - To put new writing on the internet, you **save** your file, then **commit and
   push** using Cursor's Source Control panel (explained below). That's it.
 
@@ -40,7 +40,6 @@ everything in plain English, step by step.
    title: "Why evals fail"
    date: 2026-06-11
    description: "A one-sentence summary of the post."
-   tags: ["work"]
    draft: true
    ---
    ```
@@ -48,7 +47,6 @@ everything in plain English, step by step.
    - **title** — the headline, in quotes.
    - **date** — written as YEAR-MONTH-DAY, like `2026-06-11`.
    - **description** — one sentence; used for Google and link previews.
-   - **tags** — `["work"]`, `["personal"]`, or both: `["work", "personal"]`.
    - **draft** — leave it `true` while writing; change to `false` to publish.
 
 5. Below the second `---`, **write your post** in plain text. Leave a blank line
@@ -187,7 +185,7 @@ Until you do this, the form still appears but points at a placeholder.
 src/
   content/blog/      ← your posts live here (one .md file per post)
     _template.md     ← copy this to start a new post (never published)
-  pages/             ← the site's pages (home, about, post pages, tags, RSS)
+  pages/             ← the site's pages (home, about, post pages, RSS)
   components/        ← small reusable pieces (header, post list, email form)
   layouts/           ← the shared page shell
   styles/global.css  ← the single, commented stylesheet (colors, fonts)

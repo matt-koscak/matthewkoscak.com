@@ -1,6 +1,6 @@
 ---
-// The homepage (/): a short intro, the tag filter links, and the full list of
-// posts in reverse chronological order, grouped by year.
+// The homepage (/): a short intro and the full list of posts in reverse
+// chronological order, grouped by year.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PostList from "../components/PostList.astro";
 import { getPublishedPosts } from "../utils/posts";
@@ -21,16 +21,9 @@ const posts = await getPublishedPosts();
     />
     <p>
       I'm a Solutions Architect at Cohere. I write about building AI systems with
-      enterprise customers, and occasionally about life outside work.
+      enterprise customers.
     </p>
   </div>
-
-  <!-- Tag filters. Each is its own static page, no JavaScript. -->
-  <nav class="filters" aria-label="Filter posts by tag">
-    <a href="/" class="is-active">all</a>
-    <a href="/tag/work">work</a>
-    <a href="/tag/personal">personal</a>
-  </nav>
 
   <PostList posts={posts} />
 </BaseLayout>

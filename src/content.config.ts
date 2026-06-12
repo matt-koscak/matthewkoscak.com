@@ -19,7 +19,8 @@ const blog = defineCollection({
     date: z.coerce.date(),
     // A one-sentence summary used for search engines and link previews.
     description: z.string(),
-    // A list of tags. Use "work" and/or "personal" to power the filters.
+    // Optional list of tags. Not shown on the site, but included as categories
+    // in the RSS feed. You can leave this out entirely.
     tags: z.array(z.string()).default([]),
     // Set to true to hide a post from the live site. Defaults to false.
     draft: z.boolean().default(false),
