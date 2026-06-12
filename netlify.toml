@@ -1,0 +1,11 @@
+# Netlify build settings for this Astro site.
+# Netlify reads this automatically when it builds the repo, so the build is
+# the same every time. You normally never need to touch this file.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Pin the Node.js version Netlify uses to build the site.
+  NODE_VERSION = "20"
